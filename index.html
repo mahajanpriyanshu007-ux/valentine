@@ -1,0 +1,182 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Be My Valentine? ❤️</title>
+    <style>
+        :root {
+            --bg-color: #ffdae0;
+            --heart-red: #ff0000;
+        }
+
+        body {
+            margin: 0;
+            height: 100vh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            background-color: var(--bg-color);
+            font-family: 'Arial Rounded MT Bold', 'Helvetica', sans-serif;
+            overflow: hidden;
+            position: relative;
+        }
+
+        /* Large Red Floating Hearts */
+        .heart {
+            position: absolute;
+            color: var(--heart-red);
+            user-select: none;
+            animation: float 8s linear infinite;
+            z-index: 1;
+            filter: drop-shadow(0 0 8px rgba(255,0,0,0.5));
+        }
+
+        @keyframes float {
+            0% { transform: translateY(110vh) scale(0.5); opacity: 0; }
+            10% { opacity: 1; }
+            90% { opacity: 1; }
+            100% { transform: translateY(-20vh) scale(1.5); opacity: 0; }
+        }
+
+        /* Massive Card Box */
+        .card {
+            background: white;
+            padding: 60px;
+            border-radius: 50px;
+            box-shadow: 0 30px 70px rgba(255, 77, 109, 0.4);
+            text-align: center;
+            width: 550px;
+            max-width: 90%;
+            z-index: 10;
+            position: relative;
+        }
+
+        h1 { 
+            color: #b90e0e; 
+            font-size: 3.2rem; /* Big and Bold */
+            margin: 25px 0;
+        }
+
+        .btn-container {
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            gap: 40px;
+            margin-top: 35px;
+        }
+
+        button {
+            padding: 20px 50px;
+            font-size: 1.6rem;
+            font-weight: bold;
+            border: none;
+            border-radius: 25px;
+            cursor: pointer;
+            transition: transform 0.2s;
+        }
+
+        #yesBtn {
+            background-color: #ff4d6d;
+            color: white;
+            box-shadow: 0 10px 20px rgba(255, 77, 109, 0.4);
+        }
+
+        #yesBtn:hover { transform: scale(1.1); }
+
+        #noBtn {
+            background-color: #808080;
+            color: white;
+            position: relative;
+            z-index: 999;
+        }
+
+        .hidden { display: none; }
+
+        /* Ensure images load correctly */
+        .gif-container {
+            width: 100%;
+            min-height: 250px; 
+            display: flex;
+            justify-content: center;
+            align-items: center;
+        }
+
+        img {
+            width: 280px;
+            border-radius: 20px;
+        }
+    </style>
+</head>
+<body>
+
+    <div id="mainContainer" class="card">
+        <div class="gif-container">
+            <img src="https://media.tenor.com/bEb7gYBIZNIAAAAC/valentines-day-valentines.gif" alt="Valentine Gif">
+        </div>
+        <h1>Will you be my Valentine?</h1>
+        <div class="btn-container">
+            <button id="yesBtn">Yes</button>
+            <button id="noBtn">No</button>
+        </div>
+    </div>
+
+    <div id="successMessage" class="card hidden">
+        <div class="gif-container">
+            <img src="https://media.giphy.com/media/v1.Y2lkPTc5MGI3NjExNzhpYm93YXNwaWp4bmZ4bmZ4bmZ4bmZ4bmZ4bmZ4bmZ4bmZ4bmZ4JmVwPXYxX2ludGVybmFsX2dpZl9ieV9pZCZjdD1n/MDJ9IbxxvDUQM/giphy.gif" alt="Happy Cat">
+        </div>
+        <h1>YAY! ❤️ Ab to conqueror push hoga</h1>
+    </div>
+
+    <script>
+        // 1. Logic for HUGE Red Floating Hearts
+        function createHeart() {
+            const heart = document.createElement('div');
+            heart.classList.add('heart');
+            heart.innerHTML = '❤️';
+            
+            // Randomizing large sizes between 40px and 80px
+            const size = Math.floor(Math.random() * 40) + 40 + "px";
+            heart.style.fontSize = size;
+            
+            heart.style.left = Math.random() * 100 + "vw";
+            heart.style.animationDuration = Math.random() * 3 + 4 + "s"; // Faster float
+            document.body.appendChild(heart);
+
+            setTimeout(() => { heart.remove(); }, 6000);
+        }
+        setInterval(createHeart, 250); // Spawn more frequently
+
+        // 2. The Unclickable No Button Logic
+        const noBtn = document.getElementById('noBtn');
+        const yesBtn = document.getElementById('yesBtn');
+        const mainCard = document.getElementById('mainContainer');
+        const successCard = document.getElementById('successMessage');
+
+        function moveButton() {
+            noBtn.style.position = 'fixed';
+            
+            const padding = 60;
+            const maxX = window.innerWidth - noBtn.offsetWidth - padding;
+            const maxY = window.innerHeight - noBtn.offsetHeight - padding;
+
+            const newX = Math.max(padding, Math.floor(Math.random() * maxX));
+            const newY = Math.max(padding, Math.floor(Math.random() * maxY));
+
+            noBtn.style.left = newX + 'px';
+            noBtn.style.top = newY + 'px';
+        }
+
+        noBtn.addEventListener('mouseenter', moveButton);
+        noBtn.addEventListener('touchstart', (e) => {
+            e.preventDefault();
+            moveButton();
+        });
+
+        yesBtn.addEventListener('click', () => {
+            mainCard.classList.add('hidden');
+            successCard.classList.remove('hidden');
+        });
+    </script>
+</body>
+</html>
